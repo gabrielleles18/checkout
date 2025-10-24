@@ -15,10 +15,9 @@ export default function CheckoutPage() {
     const [currentStep, setCurrentStep] = useState<string>('1');
 
     const { cart } = useCart();
-    const { checkoutData, setCheckoutData, updateCheckoutData } = useCheckout();
+    const { updateCheckoutData } = useCheckout();
     const { isAuthenticated, isLoading } = useAuth();
 
-    // Inicializa os dados do carrinho no contexto de checkout
     useEffect(() => {
         if (cart && cart.items.length > 0) {
             updateCheckoutData({ cart });

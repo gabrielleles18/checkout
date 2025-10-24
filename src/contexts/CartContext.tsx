@@ -10,10 +10,8 @@ import React, {
     useReducer,
 } from 'react';
 
-// Chave para o localStorage
 const CART_STORAGE_KEY = 'checkout-cart';
 
-// Função para carregar carrinho do localStorage
 const loadCartFromStorage = (): Cart => {
     if (typeof window === 'undefined') {
         return {
@@ -45,7 +43,6 @@ const loadCartFromStorage = (): Cart => {
     };
 };
 
-// Função para salvar carrinho no localStorage
 const saveCartToStorage = (cart: Cart): void => {
     if (typeof window === 'undefined') return;
 
@@ -56,10 +53,8 @@ const saveCartToStorage = (cart: Cart): void => {
     }
 };
 
-// Estado inicial do carrinho
 const initialState: Cart = loadCartFromStorage();
 
-// Tipos para as ações do reducer
 type CartAction =
     | { type: 'ADD_TO_CART'; payload: { productId: string; quantity: number } }
     | { type: 'REMOVE_FROM_CART'; payload: { productId: string } }
@@ -70,7 +65,6 @@ type CartAction =
     | { type: 'CLEAR_CART' }
     | { type: 'LOAD_CART'; payload: Cart };
 
-// Função para recalcular totais
 const calculateTotals = (items: CartItem[]): Omit<Cart, 'items'> => {
     const subtotal = items.reduce((sum, item) => sum + item.subtotal, 0);
     const shipping = subtotal >= 200 ? 0 : 15.9;
@@ -79,7 +73,6 @@ const calculateTotals = (items: CartItem[]): Omit<Cart, 'items'> => {
     return { subtotal, shipping, total };
 };
 
-// Reducer para gerenciar o estado do carrinho
 const cartReducer = (state: Cart, action: CartAction): Cart => {
     switch (action.type) {
         case 'ADD_TO_CART': {
@@ -182,7 +175,6 @@ const cartReducer = (state: Cart, action: CartAction): Cart => {
     }
 };
 
-// Interface do contexto
 interface CartContextType {
     cart: Cart;
     addToCart: (productId: string, quantity?: number) => void;
@@ -193,19 +185,15 @@ interface CartContextType {
     getTotalItems: () => number;
 }
 
-// Cria o contexto
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
-// Props do provider
 interface CartProviderProps {
     children: ReactNode;
 }
 
-// Provider do contexto
 export const CartProvider: React.FC<CartProviderProps> = ({ children }) => {
     const [cart, dispatch] = useReducer(cartReducer, initialState);
 
-    // Salva o carrinho no localStorage sempre que ele mudar
     useEffect(() => {
         saveCartToStorage(cart);
     }, [cart]);
@@ -233,7 +221,6 @@ export const CartProvider: React.FC<CartProviderProps> = ({ children }) => {
 
     const clearCart = () => {
         dispatch({ type: 'CLEAR_CART' });
-        // Remove também do localStorage
         if (typeof window !== 'undefined') {
             localStorage.removeItem(CART_STORAGE_KEY);
         }

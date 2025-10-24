@@ -1,6 +1,13 @@
-Fluxo de Checkout com: ReactJS, Next.js, Shadcn UI, Tailwind.
+# Fluxo de Checkout
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Aplicação de checkout desenvolvida com ReactJS, Next.js, Shadcn UI e Tailwind CSS.
+
+## Credenciais de Acesso
+
+Para acessar o aplicativo, utilize as seguintes credenciais:
+
+- **Email:** joao@teste.com
+- **Senha:** 123456
 
 ## Getting Started
 

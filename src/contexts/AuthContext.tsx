@@ -48,7 +48,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
                     setToken(storedToken);
                 }
             } catch (error) {
-                console.error('Erro ao carregar dados de autenticação:', error);
+                 console.error('Erro ao carregar dados de autenticação:', error);
                 localStorage.removeItem(USER_KEY);
                 localStorage.removeItem(TOKEN_KEY);
             } finally {
@@ -70,7 +70,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
     const clearAuthData = () => {
         try {
-            localStorage.removeItem(USER_KEY);
+        localStorage.removeItem(USER_KEY);
             localStorage.removeItem(TOKEN_KEY);
         } catch (error) {
             console.error('Erro ao limpar dados de autenticação:', error);
